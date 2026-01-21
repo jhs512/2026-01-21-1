@@ -11,5 +11,7 @@ class Member(
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
     var name: String,
-    var email: String
+    var email: String,
+    var age: Int? = null,
+    var height: Double? = null,
 )
