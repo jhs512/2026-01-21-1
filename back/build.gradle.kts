@@ -1,10 +1,13 @@
 plugins {
 	kotlin("jvm") version "2.2.21"
 	kotlin("plugin.spring") version "2.2.21"
+	kotlin("kapt") version "2.2.21"
 	id("org.springframework.boot") version "4.0.1"
 	id("io.spring.dependency-management") version "1.1.7"
 	kotlin("plugin.jpa") version "2.2.21"
 }
+
+val querydslVersion = "5.1.0"
 
 group = "com"
 version = "0.0.1-SNAPSHOT"
@@ -32,6 +35,10 @@ dependencies {
 	implementation("tools.jackson.module:jackson-module-kotlin")
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	runtimeOnly("com.h2database:h2")
+
+	// QueryDSL
+	implementation("com.querydsl:querydsl-jpa:$querydslVersion:jakarta")
+	kapt("com.querydsl:querydsl-apt:$querydslVersion:jakarta")
 	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-client-test")
